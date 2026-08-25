@@ -1,0 +1,146 @@
+{
+  "name": "code-notes",
+  "displayName": "Code Notes",
+  "description": "Attach private, local-only notes to lines of code. Notes never touch your files or git.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeNotes.addNote",
+        "title": "Code Notes: Add Note"
+      },
+      {
+        "command": "codeNotes.editNote",
+        "title": "Code Notes: Edit Note"
+      },
+      {
+        "command": "codeNotes.deleteNote",
+        "title": "Code Notes: Delete Note"
+      },
+      {
+        "command": "codeNotes.manageNoteAtLine",
+        "title": "Code Notes: Manage Note on This Line"
+      },
+      {
+        "command": "codeNotes.revealNote",
+        "title": "Code Notes: Reveal Note"
+      },
+      {
+        "command": "codeNotes.deleteNoteFromTree",
+        "title": "Delete Note",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codeNotes.refreshTree",
+        "title": "Code Notes: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeNotes.addNote",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeNotes.manageNoteAtLine",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "codeNotes.revealNote",
+          "when": "false"
+        },
+        {
+          "command": "codeNotes.deleteNoteFromTree",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codeNotes.addNote",
+          "group": "codeNotes"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codeNotes.deleteNoteFromTree",
+          "when": "view == codeNotesView && viewItem == note",
+          "group": "inline"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "codeNotes.refreshTree",
+          "when": "view == codeNotesView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "codeNotes": [
+        {
+          "id": "codeNotesView",
+          "name": "My Notes"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeNotes",
+          "title": "Code Notes",
+          "icon": "$(note)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Notes",
+      "properties": {
+        "codeNotes.gutterIcon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a gutter icon on lines that have a note."
+        },
+        "codeNotes.highlightLine": {
+          "type": "boolean",
+          "default": true,
+          "description": "Subtly highlight the background of lines that have a note."
+        },
+        "codeNotes.showCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a clickable note preview with Edit/Delete links above lines that have a note."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "npm run compile -- --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.4.0"
+  }
+}
